@@ -1,50 +1,64 @@
-# Welcome to your Expo app 👋
+# EjderChat
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Modern, production-ready real-time messaging mobile app built with React Native + Expo + Supabase.
 
-## Get started
+## Tech Stack
 
-1. Install dependencies
+- React Native (0.81) + Expo (~54)
+- TypeScript + Expo Router v6
+- Supabase Backend (Auth, Realtime, PostgreSQL, Storage)
+- Zustand State Management
+- Dark-first modern UI design
 
+## Features
+
+- Authentication (Login, Register, Password Reset)
+- Real-time messaging with Supabase Realtime
+- Chat list with online status, last message preview, unread badges
+- Profile management with avatar, status, online/offline
+- Search users & start new conversations
+- Pull-to-refresh, loading skeletons, responsive design
+
+## Project Structure
+
+```
+app/
+  (auth)/          -- Auth screens (login, register, forgot-password)
+  (app)/           -- Main app screens (chat list, chat, profile, new-chat)
+components/
+  chat/            -- ChatBubble, ChatListItem
+  common/          -- Avatar, Skeleton
+hooks/             -- Custom hooks (useCreateConversation)
+services/          -- Supabase client
+store/             -- Zustand stores (auth, chat, theme)
+types/             -- TypeScript types
+constants/         -- Colors, theme constants
+```
+
+## Setup
+
+1. Install dependencies:
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Copy `.env.example` to `.env` and fill in your Supabase credentials:
+   ```
+   EXPO_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   ```
 
+3. Run the Supabase schema in `supabase_schema.sql` via the Supabase SQL Editor.
+
+4. Start the app:
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+## Supabase Schema Summary
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `profiles` -- extends auth.users with avatar, status, online state
+- `conversations` -- chat threads
+- `conversation_participants` -- many-to-many membership
+- `messages` -- chat messages (text/image/audio)
+- Storage bucket `avatars` -- profile pictures
